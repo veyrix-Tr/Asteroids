@@ -46,6 +46,13 @@ def main():
                 log_event("player_hit_asteroid")
                 print("Game Over")
                 sys.exit()
+        
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("shot_hit_asteroid")
+                    asteroid.kill() # it is built-in method of pygame.sprite.Group
+                    shot.kill()
+                    break
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000
