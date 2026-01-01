@@ -50,7 +50,10 @@ def main():
             for shot in shots:
                 if shot.collides_with(asteroid):
                     log_event("shot_hit_asteroid")
-                    asteroid.kill() # it is built-in method of pygame.sprite.Group
+                    new_asteroids = asteroid.split() or []
+                    for new_asteroid in new_asteroids:
+                        new_asteroid.add(asteroid.groups())
+                    asteroid.kill()
                     shot.kill()
                     break
 
